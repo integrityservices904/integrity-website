@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrity Cleaning &amp; Property Services, LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #14213D;
+    --navy-deep: #0D1626;
+    --amber: #C9971F;
+    --amber-light: #E4C170;
+    --cream: #F6F1E6;
+    --cream-dim: #EDE5D3;
+    --slate: #52657A;
+    --ink: #14213D;
+    --wave: #3F5C73;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .bearing{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.25rem, 4vw, 3.5rem);
+    background:rgba(246,241,230,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(20,33,61,0.08);
+  }
+  .brand{display:flex;align-items:center;gap:0.65rem;}
+  .brand svg{width:38px;height:38px;flex-shrink:0;}
+  .brand-text{font-family:var(--serif);font-weight:600;font-size:1.02rem;line-height:1.15;color:var(--navy);}
+  .brand-text small{display:block;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.15em;color:var(--slate);text-transform:uppercase;margin-top:2px;}
+  nav ul{display:flex;gap:2rem;list-style:none;}
+  nav a{font-size:0.88rem;font-weight:500;color:var(--navy);position:relative;padding-bottom:3px;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--amber);transition:width 0.25s ease;}
+  nav a:hover::after{width:100%;}
+  .nav-links{display:flex;align-items:center;gap:2rem;}
+  .nav-call{
+    font-family:var(--mono);font-size:0.85rem;font-weight:500;
+    background:var(--navy);color:var(--cream);padding:0.55rem 1.1rem;border-radius:2px;
+    letter-spacing:0.02em;
+  }
+  .nav-call:hover{background:var(--navy-deep);}
+  @media (max-width:820px){
+    nav ul{display:none;}
+  }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;align-items:center;
+    padding:8rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+    background:
+      radial-gradient(ellipse at 78% 40%, rgba(201,151,31,0.10), transparent 55%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns: 1.1fr 0.9fr;gap:3rem;
+    max-width:1240px;margin:0 auto;width:100%;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--slate);margin-bottom:1.4rem;display:flex;align-items:center;gap:0.6rem;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--amber);display:inline-block;}
+  .hero h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    line-height:1.06;color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--amber);}
+  .hero p.lede{
+    margin-top:1.6rem;max-width:46ch;font-size:1.08rem;color:var(--slate);
+  }
+  .service-area{
+    margin-top:1.1rem;font-family:var(--mono);font-size:0.8rem;letter-spacing:0.06em;
+    color:var(--navy);display:flex;align-items:center;gap:0.5rem;
+  }
+  .service-area::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;}
+  .hero-actions{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.95rem 1.7rem;font-weight:600;font-size:0.92rem;border-radius:2px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{background:var(--navy);color:var(--cream);}
+  .btn-primary:hover{background:var(--navy-deep);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(20,33,61,0.25);color:var(--navy);}
+  .btn-ghost:hover{border-color:var(--navy);transform:translateY(-2px);}
+  .hero-compass{position:relative;display:flex;align-items:center;justify-content:center;}
+  .compass-wrap{width:min(420px, 90%);aspect-ratio:1;position:relative;}
+  .compass-wrap svg{width:100%;height:100%;}
+  #needle{transform-origin:210px 210px;animation:settle 2.6s cubic-bezier(.2,.9,.25,1) 1 forwards;}
+  @keyframes settle{
+    0%{transform:rotate(-140deg);}
+    60%{transform:rotate(14deg);}
+    80%{transform:rotate(-6deg);}
+    100%{transform:rotate(0deg);}
+  }
+  .bearing-tag{
+    position:absolute;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.1em;color:var(--slate);
+  }
+  .bearing-tag.n{top:2%;left:50%;transform:translateX(-50%);}
+  .bearing-tag.e{right:0%;top:50%;transform:translateY(-50%);}
+  .bearing-tag.s{bottom:2%;left:50%;transform:translateX(-50%);}
+  .bearing-tag.w{left:0%;top:50%;transform:translateY(-50%);}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-compass{order:-1;margin-bottom:1rem;}
+    .compass-wrap{width:min(280px, 70%);}
+  }
+  /* ---------- SERVICES ---------- */
+  .services{
+    padding:6.5rem clamp(1.25rem, 4vw, 3.5rem);
+    background:var(--navy);
+    color:var(--cream);
+  }
+  .services-head{max-width:1240px;margin:0 auto 3.5rem;}
+  .services-head .bearing{color:var(--amber-light);}
+  .services-head h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);
+    margin-top:0.9rem;max-width:20ch;
+  }
+  .services-grid{
+    max-width:1240px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(246,241,230,0.14);
+    border:1px solid rgba(246,241,230,0.14);
+  }
+  .service-card{
+    background:var(--navy);padding:2.4rem 1.9rem;
+    transition:background 0.3s ease;
+  }
+  .service-card:hover{background:var(--navy-deep);}
+  .service-deg{font-family:var(--mono);font-size:0.75rem;color:var(--amber);letter-spacing:0.08em;}
+  .service-card h3{
+    font-family:var(--serif);font-weight:600;font-size:1.28rem;margin:1.1rem 0 0.75rem;
+  }
+  .service-card p{font-size:0.92rem;color:rgba(246,241,230,0.72);}
+  .service-icon{width:34px;height:34px;margin-top:1.6rem;color:var(--amber-light);}
+  @media (max-width:900px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+  }
+  /* ---------- GALLERY / BEFORE-AFTER ---------- */
+  .gallery{
+    padding:6.5rem clamp(1.25rem, 4vw, 3.5rem);
+    max-width:1240px;margin:0 auto;
+  }
+  .gallery-head{max-width:1240px;margin:0 auto 3rem;}
+  .gallery-head h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);
+    color:var(--navy);margin-top:0.9rem;max-width:24ch;
+  }
+  .gallery-head p{color:var(--slate);margin-top:1rem;max-width:52ch;}
+  .compare-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem;
+  }
+  @media (max-width:900px){
+    .compare-grid{grid-template-columns:1fr;}
+  }
+  .compare-card{display:flex;flex-direction:column;}
+  .compare-panels{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    border-radius:3px;overflow:hidden;border:1px solid rgba(20,33,61,0.12);
+  }
+  .panel{
+    position:relative;aspect-ratio:4/3;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;
+  }
+  .panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+  .panel.empty.after{
+    background:
+      repeating-linear-gradient(135deg, rgba(201,151,31,0.08) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #F6F1E6, #EDE5D3);
+  }
+  .panel.empty.before{
+    background:
+      repeating-linear-gradient(135deg, rgba(20,33,61,0.10) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #C7CDD4, #9AA6B2);
+  }
+  .panel.empty svg{width:30px;height:30px;opacity:0.5;color:var(--navy);}
+  .panel .note{
+    font-family:var(--sans);font-size:0.74rem;color:var(--slate);opacity:0.85;
+  }
+  .panel-label{
+    position:absolute;top:0.6rem;left:0.6rem;z-index:2;
+    font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+    background:rgba(20,33,61,0.78);color:var(--cream);padding:0.25rem 0.55rem;border-radius:2px;
+  }
+  .compare-caption{
+    margin-top:0.9rem;font-family:var(--serif);font-size:1.05rem;color:var(--navy);
+  }
+  .compare-caption span{
+    display:block;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--slate);margin-top:0.2rem;
+  }
+  .thumb-group{margin-top:0.9rem;}
+  .thumb-label{
+    font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--slate);display:block;margin-bottom:0.4rem;
+  }
+  .thumb-row{display:flex;gap:0.6rem;}
+  .thumb-row .thumb{
+    width:52px;height:52px;object-fit:cover;border-radius:2px;cursor:pointer;
+    border:2px solid transparent;opacity:0.6;transition:opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .thumb-row .thumb:hover{opacity:0.9;}
+  .thumb-row .thumb.active{opacity:1;border-color:var(--amber);}
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:7rem clamp(1.25rem, 4vw, 3.5rem);
+    max-width:1240px;margin:0 auto;
+    display:grid;grid-template-columns: 0.85fr 1.15fr;gap:4rem;align-items:start;
+  }
+  .about .bearing{margin-bottom:1.1rem;}
+  .about h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.3rem);
+    color:var(--navy);line-height:1.2;
+  }
+  .about-copy p{color:var(--slate);margin-bottom:1.1rem;font-size:1.02rem;max-width:56ch;}
+  .about-copy p:last-child{margin-bottom:0;}
+  .signature-line{
+    margin-top:2rem;padding-top:1.6rem;border-top:1px solid rgba(20,33,61,0.15);
+    display:flex;align-items:center;gap:1rem;
+  }
+  .signature-line svg{width:44px;height:44px;flex-shrink:0;}
+  .signature-line strong{font-family:var(--serif);font-size:1.05rem;color:var(--navy);display:block;}
+  .signature-line span{font-family:var(--mono);font-size:0.72rem;color:var(--slate);letter-spacing:0.05em;}
+  @media (max-width:900px){
+    .about{grid-template-columns:1fr;gap:2rem;}
+  }
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--cream-dim);
+    padding:6.5rem clamp(1.25rem, 4vw, 3.5rem);
+    border-top:1px solid rgba(20,33,61,0.08);
+  }
+  .contact-inner{
+    max-width:1240px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;
+  }
+  .contact h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,3rem);color:var(--navy);
+    line-height:1.1;
+  }
+  .contact p{margin-top:1.2rem;color:var(--slate);max-width:42ch;}
+  .contact-card{
+    background:var(--navy);color:var(--cream);padding:2.6rem;border-radius:3px;
+  }
+  .contact-row{
+    display:flex;align-items:center;gap:1rem;padding:1rem 0;
+    border-bottom:1px solid rgba(246,241,230,0.14);
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row svg{width:20px;height:20px;color:var(--amber-light);flex-shrink:0;}
+  .contact-row a{font-family:var(--mono);font-size:0.98rem;}
+  .contact-row a:hover{color:var(--amber-light);}
+  .contact-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(246,241,230,0.5);display:block;margin-bottom:0.2rem;}
+  @media (max-width:900px){
+    .contact-inner{grid-template-columns:1fr;}
+  }
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:2.4rem clamp(1.25rem, 4vw, 3.5rem);
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:0.72rem;color:var(--slate);
+    flex-wrap:wrap;gap:1rem;
+    background:var(--cream);
+  }
+  footer svg{width:22px;height:22px;}
+  .footer-brand{display:flex;align-items:center;gap:0.6rem;}
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    #needle{animation:none;transform:rotate(0deg);}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0cf218798376417b8a2c318b720848a7"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="28" stroke="#C9971F" stroke-width="2"/>
+      <circle cx="30" cy="30" r="22" stroke="#14213D" stroke-width="1"/>
+      <path d="M30 8 L34 28 L30 30 L26 28 Z" fill="#C9971F"/>
+      <path d="M30 52 L34 32 L30 30 L26 32 Z" fill="#14213D"/>
+      <path d="M8 30 L28 26 L30 30 L28 34 Z" fill="#14213D"/>
+      <path d="M52 30 L32 26 L30 30 L32 34 Z" fill="#14213D"/>
+      <circle cx="30" cy="30" r="3.4" fill="#14213D"/>
+    </svg>
+    <div class="brand-text">Integrity Cleaning<br>&amp; Property Services
+      <small>LLC · White Oak, GA to Ponte Vedra Beach, FL</small>
+    </div>
+  </div>
+  <div class="nav-links">
+    <nav><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Our Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="nav-call" href="tel:7653260831">765-326-0831</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Integrity Cleaning &amp; Property Services, LLC</div>
+      <h1>Dependable guidance,<br><em>every point</em> of the property.</h1>
+      <p class="lede">From repairs and preventative maintenance to full turnovers and cleaning — one crew you can call for whatever the property needs, before it becomes a problem.</p>
+      <div class="service-area">Service from White Oak, GA to Ponte Vedra Beach, FL</div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:7653260831">Call 765-326-0831</a>
+        <a class="btn btn-ghost" href="mailto:Integrityservices904@gmail.com">Request a Quote</a>
+      </div>
+    </div>
+    <div class="hero-compass">
+      <div class="compass-wrap">
+        <span class="bearing-tag n">N · 000°</span>
+        <span class="bearing-tag e">E · 090°</span>
+        <span class="bearing-tag s">S · 180°</span>
+        <span class="bearing-tag w">W · 270°</span>
+        <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="210" r="188" stroke="#14213D" stroke-width="1" opacity="0.18"/>
+          <circle cx="210" cy="210" r="150" stroke="#14213D" stroke-width="1" opacity="0.18"/>
+          <g id="needle">
+            <path d="M210 40 L228 210 L210 220 L192 210 Z" fill="#C9971F"/>
+            <path d="M210 380 L228 210 L210 200 L192 210 Z" fill="#14213D" opacity="0.55"/>
+            <path d="M40 210 L210 192 L220 210 L210 228 Z" fill="#14213D" opacity="0.4"/>
+            <path d="M380 210 L210 192 L200 210 L210 228 Z" fill="#14213D" opacity="0.4"/>
+          </g>
+          <circle cx="210" cy="210" r="70" fill="#F6F1E6" stroke="#14213D" stroke-width="1.5"/>
+          <path d="M175 220 L210 188 L245 220 L232 220 L232 245 L188 245 L188 220 Z" fill="#14213D"/>
+          <rect x="199" y="228" width="22" height="17" fill="#F6F1E6"/>
+          <path d="M198 232 Q210 224 222 232" stroke="#3F5C73" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="210" cy="210" r="8" fill="#C9971F"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="services reveal" id="services">
+  <div class="services-head">
+    <div class="bearing">Points of Service</div>
+    <h2>Whatever direction the property needs, we're already headed there.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-deg">000° — N</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0-1.4 0L9.3 10.3a1 1 0 0 0 0 1.4l1 1a1 1 0 0 0 1.4 0l1-1 4.6 4.6a1 1 0 0 0 1.4 0l1-1a1 1 0 0 0 0-1.4L15.1 9.3l1-1a1 1 0 0 0 0-1.4z"/></svg>
+      <h3>Repairs</h3>
+      <p>Drywall, doors, fixtures, and the small fixes that keep a property from becoming a bigger problem — handled promptly and correctly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">045° — NE</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4l6 6-9 9-6-2 2-6z"/><path d="M3 21l3-3"/><path d="M12 6l6 6"/></svg>
+      <h3>Remodeling</h3>
+      <p>Kitchens, baths, and full-room updates — from concept and materials to a finished space, done to a standard that lasts.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">090° — E</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4"/></svg>
+      <h3>Preventative Maintenance</h3>
+      <p>Scheduled inspections and upkeep that catch wear before it turns into a work order — protecting the property's condition and your budget.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">135° — SE</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h4l2-5 3 10 2-7 2 4h5"/></svg>
+      <h3>HVAC</h3>
+      <p>Heating and cooling repair, installation, and replacement — keeping the system running efficiently through every season.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">180° — S</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/></svg>
+      <h3>Property Turns</h3>
+      <p>Full move-out to move-in turnovers — repairs, deep clean, and a walkthrough-ready finish, done on your leasing timeline.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">225° — SW</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      <h3>Flooring</h3>
+      <p>LVT, LVP, and tile flooring installation, along with carpeting — durable, good-looking floors fitted right the first time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">270° — W</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18c1.5 1.5 3.5 1.5 5 0s3.5-1.5 5 0 3.5 1.5 5 0M4 13c1.5 1.5 3.5 1.5 5 0s3.5-1.5 5 0 3.5 1.5 5 0" stroke-linecap="round"/></svg>
+      <h3>Cleaning</h3>
+      <p>Detail-level residential and property cleaning — the kind that holds up under a landlord's, or a family's, closest inspection.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">315° — NW</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 10h16M9 6h.01M9 14h.01M9 18h.01"/></svg>
+      <h3>Appliance Repair &amp; Installation</h3>
+      <p>Washers, dryers, dishwashers, ranges, and more — diagnosed, repaired, or installed correctly the first time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-deg">360° — All Points</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V10l-2-2 8-6 8 6-2 2v10"/><path d="M9 20v-6h6v6"/></svg>
+      <h3>Property &amp; Storm Cleanup</h3>
+      <p>Debris removal, storm damage cleanup, and general property cleanup — clearing the way before repairs, or after the weather doesn't cooperate.</p>
+    </div>
+  </div>
+</section>
+<section class="gallery reveal" id="gallery">
+  <div class="gallery-head">
+    <div class="bearing">The Work</div>
+    <h2>See the difference, side by side.</h2>
+    <p>Before and after, side by side. Real job photos going up as they're finished — this section is ready and waiting for the rest.</p>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-panels">
+        <div class="panel before">
+          <span class="panel-label">Before</span>
+          <img src="turnover-before.jpg" alt="Before: bare subfloor during kitchen turnover">
+        </div>
+        <div class="panel after">
+          <span class="panel-label">After</span>
+          <img src="turnover-after.jpg" alt="After: finished kitchen with new flooring">
+        </div>
+      </div>
+      <div class="compare-caption">Full Turnover<span>Flooring + Repairs</span></div>
+      <div class="thumb-group">
+        <span class="thumb-label">Before</span>
+        <div class="thumb-row">
+          <img src="siding1-before.jpg" class="thumb active" alt="Before: worn wood siding, section 1" data-full="siding1-before.jpg" data-side="before">
+          <img src="siding2-before.jpg" class="thumb" alt="Before: worn wood siding, section 2" data-full="siding2-before.jpg" data-side="before">
+          <img src="floor1-before.jpg" class="thumb" alt="Before: kitchen subfloor during turnover" data-full="floor1-before.jpg" data-side="before">
+          <img src="floor2-before.jpg" class="thumb" alt="Before: hallway with old carpet" data-full="floor2-before.jpg" data-side="before">
+          <img src="carpet-before.jpg" class="thumb" alt="Before: bedroom subfloor before new carpet" data-full="carpet-before.jpg" data-side="before">
+        </div>
+      </div>
+      <div class="thumb-group">
+        <span class="thumb-label">After</span>
+        <div class="thumb-row">
+          <img src="siding1-after.jpg" class="thumb active" alt="After: new cedar siding, section 1" data-full="siding1-after.jpg" data-side="after">
+          <img src="siding2-after.jpg" class="thumb" alt="After: new cedar siding, section 2" data-full="siding2-after.jpg" data-side="after">
+          <img src="floor1-after.jpg" class="thumb" alt="After: finished kitchen with new plank flooring" data-full="floor1-after.jpg" data-side="after">
+          <img src="floor2-after.jpg" class="thumb" alt="After: hallway with new plank flooring" data-full="floor2-after.jpg" data-side="after">
+          <img src="carpet-after.jpg" class="thumb" alt="After: bedroom with new carpet" data-full="carpet-after.jpg" data-side="after">
+        </div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-panels">
+        <div class="panel before">
+          <span class="panel-label">Before</span>
+          <img src="remodel-before-1.jpg" alt="Before: worn bathroom shower and tub">
+        </div>
+        <div class="panel after">
+          <span class="panel-label">After</span>
+          <img src="remodel-after-1.jpg" alt="After: renovated tub and shower">
+        </div>
+      </div>
+      <div class="compare-caption">Remodeling<span>Kitchens &amp; Baths</span></div>
+      <div class="thumb-group">
+        <span class="thumb-label">Before</span>
+        <div class="thumb-row">
+          <img src="remodel-before-1.jpg" class="thumb active" alt="Before: shower and tub" data-full="remodel-before-1.jpg" data-side="before">
+          <img src="remodel-before-2.jpg" class="thumb" alt="Before: toilet and vanity, wide view" data-full="remodel-before-2.jpg" data-side="before">
+          <img src="remodel-before-3.jpg" class="thumb" alt="Before: toilet and vanity, close view" data-full="remodel-before-3.jpg" data-side="before">
+          <img src="kitchen-before.jpg" class="thumb" alt="Before: kitchen backsplash" data-full="kitchen-before.jpg" data-side="before">
+          
+        </div>
+      </div>
+      <div class="thumb-group">
+        <span class="thumb-label">After</span>
+        <div class="thumb-row">
+          <img src="remodel-after-1.jpg" class="thumb active" alt="After: renovated tub and shower" data-full="remodel-after-1.jpg" data-side="after">
+          <img src="remodel-after-2.jpg" class="thumb" alt="After: pedestal sink" data-full="remodel-after-2.jpg" data-side="after">
+          <img src="remodel-after-3.jpg" class="thumb" alt="After: new toilet" data-full="remodel-after-3.jpg" data-side="after">
+          <img src="kitchen-after.jpg" class="thumb" alt="After: new subway tile kitchen backsplash" data-full="kitchen-after.jpg" data-side="after">
+          
+        </div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-panels">
+        <div class="panel before">
+          <span class="panel-label">Before</span>
+          <img src="deepclean-bath-before.jpg" alt="Before: bathroom floor covered in trash">
+        </div>
+        <div class="panel after">
+          <span class="panel-label">After</span>
+          <img src="deepclean-bath-after.jpg" alt="After: clean bathroom with fresh towels and mats">
+        </div>
+      </div>
+      <div class="compare-caption">Deep Clean<span>Residential &amp; Property</span></div>
+      <div class="thumb-group">
+        <span class="thumb-label">Before</span>
+        <div class="thumb-row">
+          <img src="deepclean-bath-before.jpg" class="thumb active" alt="Before: bathroom floor covered in trash" data-full="deepclean-bath-before.jpg" data-side="before">
+          <img src="deepclean-oven-before.jpg" class="thumb" alt="Before: grease-caked oven interior" data-full="deepclean-oven-before.jpg" data-side="before">
+          <img src="deepclean-vanity-before.jpg" class="thumb" alt="Before: mineral-caked bathroom vanity sink" data-full="deepclean-vanity-before.jpg" data-side="before">
+          <img src="deepclean-tub-before.jpg" class="thumb" alt="Before: grimy tub surround and fixtures" data-full="deepclean-tub-before.jpg" data-side="before">
+          <img src="deepclean-steps-before.jpg" class="thumb" alt="Before: dirty concrete front steps" data-full="deepclean-steps-before.jpg" data-side="before">
+        </div>
+      </div>
+      <div class="thumb-group">
+        <span class="thumb-label">After</span>
+        <div class="thumb-row">
+          <img src="deepclean-bath-after.jpg" class="thumb active" alt="After: clean bathroom with fresh towels and mats" data-full="deepclean-bath-after.jpg" data-side="after">
+          <img src="deepclean-oven-after.jpg" class="thumb" alt="After: spotless oven interior" data-full="deepclean-oven-after.jpg" data-side="after">
+          <img src="deepclean-vanity-after.jpg" class="thumb" alt="After: polished bathroom vanity sink" data-full="deepclean-vanity-after.jpg" data-side="after">
+          <img src="deepclean-tub-after.jpg" class="thumb" alt="After: clean tub surround and fixtures" data-full="deepclean-tub-after.jpg" data-side="after">
+          <img src="deepclean-steps-after.jpg" class="thumb" alt="After: pressure-washed front steps" data-full="deepclean-steps-after.jpg" data-side="after">
+        </div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-panels">
+        <div class="panel before">
+          <span class="panel-label">Before</span>
+          <img src="repair-hvac-after.jpg" alt="Before: old furnace and water heater setup">
+        </div>
+        <div class="panel after">
+          <span class="panel-label">After</span>
+          <img src="repair-hvac-before.jpg" alt="After: new furnace installed">
+        </div>
+      </div>
+      <div class="compare-caption">Repair Work<span>Furnace &amp; HVAC</span></div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-panels">
+        <div class="panel before">
+          <span class="panel-label">Before</span>
+          <img src="fence-before.jpg" alt="Before: weathered privacy fence">
+        </div>
+        <div class="panel after">
+          <span class="panel-label">After</span>
+          <img src="fence-after.jpg" alt="After: freshly stained privacy fence">
+        </div>
+      </div>
+      <div class="compare-caption">Property &amp; Storm Cleanup<span>Fence Restoration</span></div>
+    </div>
+  </div>
+</section>
+<section class="about reveal" id="about">
+  <div>
+    <div class="bearing">Our Bearing</div>
+    <h2>Named for the one thing we won't cut corners on.</h2>
+  </div>
+  <div class="about-copy">
+    <p>Integrity Cleaning &amp; Property Services was built on a simple idea: a property owner or manager should be able to make one call and trust it's handled — no re-explaining, no re-checking the work.</p>
+    <p>Whether it's a single repair, a standing preventative maintenance schedule, or a full turnover between tenants, we treat every property like it's the only one on our list that day.</p>
+    <div class="signature-line">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" stroke="#C9971F" stroke-width="2"/>
+        <path d="M30 8 L34 28 L30 30 L26 28 Z" fill="#C9971F"/>
+        <path d="M30 52 L34 32 L30 30 L26 32 Z" fill="#14213D"/>
+        <circle cx="30" cy="30" r="3.4" fill="#14213D"/>
+      </svg>
+      <div>
+        <strong>Bill Maxwell</strong>
+        <span>Owner, Integrity Cleaning &amp; Property Services, LLC</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact reveal" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2>Get the property squared away.</h2>
+      <p>Call or email with what's going on — a repair, a turn, or a standing maintenance schedule — and we'll get you a straight answer.</p>
+      <p style="margin-top:0.5rem;">Proudly serving from White Oak, GA to Ponte Vedra Beach, FL.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div>
+          <span class="contact-label">Call or text</span>
+          <a href="tel:7653260831">765-326-0831</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+        <div>
+          <span class="contact-label">Email</span>
+          <a href="mailto:Integrityservices904@gmail.com">Integrityservices904@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.5-7-11.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+        <div>
+          <span class="contact-label">Owner</span>
+          <span>Bill Maxwell</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-brand">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="28" stroke="#C9971F" stroke-width="2"/>
+      <path d="M30 8 L34 28 L30 30 L26 28 Z" fill="#C9971F"/>
+      <path d="M30 52 L34 32 L30 30 L26 32 Z" fill="#14213D"/>
+      <circle cx="30" cy="30" r="3.4" fill="#14213D"/>
+    </svg>
+    <span>Integrity Cleaning &amp; Property Services, LLC</span>
+  </div>
+  <span>&copy; 2026 — All rights reserved.</span>
+</footer>
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+  // thumbnail switcher (Remodeling card) — routes to before or after panel image
+  document.querySelectorAll('.compare-card').forEach(card => {
+    const thumbs = card.querySelectorAll('.thumb');
+    if (!thumbs.length) return;
+    const beforeImg = card.querySelector('.panel.before img');
+    const afterImg = card.querySelector('.panel.after img');
+    thumbs.forEach(t => {
+      t.addEventListener('click', () => {
+        const side = t.dataset.side;
+        const targetImg = side === 'after' ? afterImg : beforeImg;
+        if (targetImg) targetImg.src = t.dataset.full;
+        const group = t.closest('.thumb-row');
+        group.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
